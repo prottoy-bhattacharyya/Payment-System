@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Failed</title>
+    <style>
+        :root {
+            --error-red: #ff3b30;
+            --warning-orange: #ff9500;
+            --dark-text: #1c1c1e;
+            --light-text: #8e8e93;
+            --bg-glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: radial-gradient(circle at top left, #fff0f0 0%, #f4f4f9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: var(--dark-text);
+        }
+
+        .container {
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            padding: 40px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        /* Failure Icon with Shake Animation */
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background: #fff1f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+            animation-delay: 0.5s;
+        }
+
+        .icon-circle svg {
+            width: 40px;
+            height: 40px;
+            stroke: var(--error-red);
+            stroke-width: 3;
+            fill: none;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 16px;
+            color: var(--light-text);
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        /* Troubleshooting List */
+        .reason-box {
+            text-align: left;
+            background: rgba(0,0,0,0.03);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .reason-box span {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--dark-text);
+            font-weight: 600;
+        }
+
+        .button-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 14px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-retry {
+            background: var(--dark-text);
+            color: white;
+        }
+
+        .btn-retry:hover {
+            background: #000;
+            transform: scale(1.02);
+        }
+
+        .btn-support {
+            background: transparent;
+            color: var(--light-text);
+            font-size: 14px;
+        }
+
+        .btn-support:hover {
+            color: var(--dark-text);
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="icon-circle">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="15" y1="9" x2="9" y2="15"></line>
+                <line x1="9" y1="9" x2="15" y2="15"></line>
+            </svg>
+        </div>
+
+        <h1>Payment Failed</h1>
+        <p>We couldn't process your transaction. This might be due to insufficient funds or a temporary bank issue.</p>
+
+        <div class="reason-box">
+            <span>Common solutions:</span>
+            • Check your card details and try again.<br>
+            • Ensure your card has sufficient balance.<br>
+            • Use a different payment method.
+        </div>
+        
+        <div class="button-stack">
+            <a href="/checkout" class="btn btn-retry">Try Again</a>
+            <a href="/support" class="btn btn-support">Contact Support</a>
+        </div>
+    </div>
+
+</body>
+</html>

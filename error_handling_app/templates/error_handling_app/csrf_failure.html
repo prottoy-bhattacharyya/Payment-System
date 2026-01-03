@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Verification Failed</title>
+    <style>
+        :root {
+            --security-indigo: #5856d6;
+            --warning-amber: #ff9500;
+            --bg-dark: #1c1c1e;
+            --glass-white: rgba(255, 255, 255, 0.7);
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: #333;
+        }
+
+        .security-card {
+            background: var(--glass-white);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+            max-width: 480px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.4);
+            animation: cardReveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        /* Animated Shield Icon */
+        .icon-container {
+            position: relative;
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 24px;
+        }
+
+        .shield-svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: var(--security-indigo);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 200;
+            stroke-dashoffset: 200;
+            animation: drawShield 1.5s ease-out forwards 0.3s;
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--bg-dark);
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #636366;
+            margin-bottom: 24px;
+        }
+
+        .technical-label {
+            display: inline-block;
+            background: rgba(88, 86, 214, 0.1);
+            color: var(--security-indigo);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 12px;
+            margin-bottom: 24px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-refresh {
+            background: var(--security-indigo);
+            color: white;
+            box-shadow: 0 4px 15px rgba(88, 86, 214, 0.3);
+        }
+
+        .btn-refresh:hover {
+            transform: translateY(-2px);
+            background: #4644b9;
+        }
+
+        .btn-back {
+            background: #fff;
+            color: #636366;
+            border: 1px solid #d1d1d6;
+        }
+
+        .btn-back:hover {
+            background: #f2f2f7;
+        }
+
+        /* Animations */
+        @keyframes cardReveal {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes drawShield {
+            to { stroke-dashoffset: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="security-card">
+        <div class="icon-container">
+            <svg class="shield-svg" viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M12 8v4" stroke-width="2"></path>
+                <path d="M12 16h.01" stroke-width="2"></path>
+            </svg>
+        </div>
+
+        <h1>Session Verification Failed</h1>
+        <p>Your security token has expired or is invalid. This usually happens if the page was left idle for too long or if cookies are disabled.</p>
+
+        <span class="technical-label">Error Code: 403 Forbidden (CSRF)</span>
+        
+        <div class="actions">
+            <button onclick="window.history.back()" class="btn btn-back">Go Back</button>
+            <button onclick="window.location.reload()" class="btn btn-refresh">Refresh Page</button>
+        </div>
+    </div>
+
+</body>
+</html>
